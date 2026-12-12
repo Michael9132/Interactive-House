@@ -1,7 +1,8 @@
+#Just lays out rooms, need to make version 2 that adds/uses items, and removes interactable in attic.
 """
 File Name: kaspers_rooms.py
 Author: Kasper Hunt
-Version: 12-11-2026 (1st version)
+Version: 12-11-2026
 Section: C
 Description: This is part of our interactive house, and I am doing 3 rooms (Master Bedroom, Kids Bedroom, and Attic).
 """
