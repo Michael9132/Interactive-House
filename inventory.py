@@ -15,12 +15,12 @@ def show_inventory(inventory):
     if len(inventory) == 0:
         print("Your inventory is currently empty.")
     else:
-        print("Inventory:", ", ".join(inventory))
+        print("Inventory:", ", ".join(inventory)) #Joins items with commas
 
 #Has the player pick up items and puts them into their inventory
 def pick_up_item(room_name, item_name, room_items, inventory):
-    """Move an item from a room's available items into the player's inventory."""
-    room = clean_input(room_name)
+    #Makes rooms and items have a 'clean' format
+    room = clean_input(room_name) 
     item = clean_input(item_name)
 
     #Checks if the room has any listed items
@@ -42,7 +42,8 @@ def pick_up_item(room_name, item_name, room_items, inventory):
 
 #Drops an item from the inventory into the current area
 def drop_item(room_name, item_name, room_items, inventory):
-    room = clean_input(room_name)
+    #Makes rooms and items have a 'clean' format
+    room = clean_input(room_name) 
     item = clean_input(item_name)
 
     #Ensures that the player is holding it before dropping the item
@@ -58,10 +59,11 @@ def drop_item(room_name, item_name, room_items, inventory):
 #Command that handles inventory, takes an item, or drops an item using if/elif/else statements
 def handle_inventory_command(command, current_room, room_items, inventory):
     cleaned = clean_input(command)
-
+    #Views current items in the inventory
     if cleaned in ["inventory", "inv", "items"]:
         show_inventory(inventory)
         return True
+    #Handles 'take' alone and "take 'item'" edge cases
     elif cleaned == "take" or cleaned.startswith("take "):
         item_to_take = cleaned[4:].strip()
         if item_to_take == "":
@@ -69,6 +71,7 @@ def handle_inventory_command(command, current_room, room_items, inventory):
         else:
             pick_up_item(current_room, item_to_take, room_items, inventory)
         return True
+    #Handles 'drop' alone and "drop 'item'" edge cases 
     elif cleaned == "drop" or cleaned.startswith("drop "):
         item_to_drop = cleaned[4:].strip()
         if item_to_drop == "":
@@ -76,10 +79,10 @@ def handle_inventory_command(command, current_room, room_items, inventory):
         else:
             drop_item(current_room, item_to_drop, room_items, inventory)
         return True
+    #Counters unrecognized commands
     else:
         print(f"Invalid inventory command '{command}'. Try 'inventory', 'take <item>', or 'drop <item>'.")
         return False
-
 
 #Test for inventory actions
 if __name__ == "__main__":
