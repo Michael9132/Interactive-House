@@ -8,7 +8,7 @@ Description: Main interactive house that combines everyone's work.
 
 #Imports everything from the other files
 from michaels_rooms import entryway, living_room, hallway
-from kaspers_rooms import master_bedroom, kids_bedroom, attic
+from kaspers_rooms_v2 import master_bedroom, kids_bedroom, attic
 from collins_rooms import kitchen, bathroom, basement
 from inventory import handle_inventory_command, show_inventory
 from save_load_feature import handle_save_load_command, load_progress
@@ -139,7 +139,7 @@ def main():
         next_room = room_handlers[current_room](room_command)
         next_room = normalize_room_name(next_room)
 
-        # Grants key/flashlight rewards for Kasper's rooms
+        #Grants a reward in some rooms
         if current_room == "master bedroom" and cleaned == "nightstand":
             if "toy chest key" not in inventory:
                 inventory.append("toy chest key")
